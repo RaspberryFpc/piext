@@ -1,12 +1,29 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+    <!-- Hauptseiten -->
     <url>
         <loc>https://raspberryfpc.github.io/piext/</loc>
     </url>
-
     <url>
         <loc>https://raspberryfpc.github.io/piext/index-de.html</loc>
+    </url>
+
+    <!-- PiExt Hilfe -->
+    <url>
+        <loc>https://raspberryfpc.github.io/piext/PiExt_de.html</loc>
+    </url>
+    <url>
+        <loc>https://raspberryfpc.github.io/piext/PiExt_en.html</loc>
+    </url>
+
+    <!-- PiExtRestorer Hilfe -->
+    <url>
+        <loc>https://raspberryfpc.github.io/piext/PiExtRestorer_de.html</loc>
+    </url>
+    <url>
+        <loc>https://raspberryfpc.github.io/piext/PiExtRestorer_en.html</loc>
     </url>
 
 </urlset>
