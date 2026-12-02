@@ -9,19 +9,44 @@ uses
   {$IFDEF HASAMIGA}
   athreads,
   {$ENDIF}
-  Interfaces, // this includes the CT adLCL widgetset
+  qtfix,        // 🔥 setzt Environment VOR Qt
+
+  Interfaces, // this includes the CT adLCL widgetset  // Qt wird hier geladen
+
+
   Forms, Unit1, updater, ext4bitmap, zstd, Imageutils, language, Unit2,
-  rawimage, rkutils
+  rawimage, rkutils, UdiskieControl,Dialogs
   { you can add units after this };
 
 {$R *.res}
 
+
 begin
   RequireDerivedFormResource:=True;
+
   Application.Scaled:=True;
   {$PUSH}{$WARN 5044 OFF}
   Application.MainFormOnTaskbar:=True;
   {$POP}
+
+
+
+     if not RunsAsRoot then
+  begin
+    if ParamCount > 0 then
+      Halt(1)
+    else
+    begin
+      MessageDlg('Error',
+        'This program requires root privileges.' + LineEnding +
+        'Please run it using sudo, su, or as the root user.',
+        mtError, [mbOK], 0);
+      Halt(1);
+    end;
+  end;
+
+
+
   Application.Initialize;
   Application.CreateForm(TForm1, Form1);
   Application.CreateForm(TForm2, Form2);

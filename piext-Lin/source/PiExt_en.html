@@ -660,8 +660,8 @@ Example: diff-image_2026-09-29_1.zst</code></pre>
       Restoring the MBR also writes the saved partition table. This can change the partition layout of the target drive and may affect other partitions.
      </p>
     </section>
-
     <section class="section" id="cli">
+
      <h2>Command line</h2>
 
      <p>
@@ -669,10 +669,14 @@ Example: diff-image_2026-09-29_1.zst</code></pre>
      </p>
 
      <h3>Syntax</h3>
-     <pre><code>sudo piext &lt;drive&gt; &lt;destination-folder&gt;</code></pre>
 
-     <h3>Example</h3>
-     <pre><code>sudo piext /dev/sda /media/pi/backup</code></pre>
+     <pre><code>sudo piext &lt;drive&gt; &lt;destination-folder&gt; [compression-level]</code></pre>
+
+     <h3>Examples</h3>
+
+     <pre><code>sudo piext /dev/sda /media/pi/backup
+
+sudo piext /dev/sda /media/pi/backup 5</code></pre>
 
      <ul>
       <li>
@@ -682,16 +686,22 @@ Example: diff-image_2026-09-29_1.zst</code></pre>
       <li>
        <code>&lt;destination-folder&gt;</code>: folder for the image files. It is created automatically if it does not exist.
       </li>
+
+      <li>
+       <code>[compression-level]</code>: optional ZSTD compression level, from <code>1</code> to <code>19</code>. The default value is <code>3</code> if omitted.
+      </li>
      </ul>
 
      <p>
-      Exactly two parameters must be supplied. Image restoration is not available through the command line. The compression level and saved GUI settings cannot be configured through the CLI either.
+      The compression level affects image creation only. Image restoration is not available through the command line. Saved GUI settings cannot be configured through the CLI.
      </p>
 
      <p>
       Return codes: <code>0</code> = success, <code>1</code> = error.
      </p>
+
     </section>
+  
 
     <section class="section" id="compatibility">
      <h2>Compatibility and requirements</h2>

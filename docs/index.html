@@ -347,13 +347,40 @@
     backups. Image restoration is performed through the GUI.
 </p>
 
-<p>For example:</p>
+<h3>Syntax</h3>
 
-<pre><code>sudo piext /dev/sda /backup/piext</code></pre>
+<pre><code>sudo piext &lt;drive&gt; &lt;destination-folder&gt; [compression-level]</code></pre>
+
+<h3>Examples</h3>
+
+<pre><code>sudo piext /dev/sda /backup/piext
+
+sudo piext /dev/sda /backup/piext 5</code></pre>
 
 <p>An SD card can be specified in the same way:</p>
 
 <pre><code>sudo piext /dev/mmcblk0 /backup/piext</code></pre>
+
+<ul>
+    <li>
+        <code>&lt;drive&gt;</code>: complete physical source drive,
+        e.g. <code>/dev/sda</code> or <code>/dev/mmcblk0</code>.
+    </li>
+    <li>
+        <code>&lt;destination-folder&gt;</code>: destination directory for the image files.
+        It is created automatically if it does not already exist.
+    </li>
+    <li>
+        <code>[compression-level]</code>: optional Zstandard (ZSTD) compression level
+        from <code>1</code> to <code>19</code>. If omitted, the default value
+        <code>3</code> is used.
+    </li>
+</ul>
+
+<p>
+    The compression level affects image creation only. The command line is intended
+    for scripts and automated backups; the graphical interface is not displayed.
+</p>
 
 <h2>Active Root Partition</h2>
 

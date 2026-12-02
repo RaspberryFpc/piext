@@ -9,7 +9,8 @@ trap 'echo; echo "❌ Build abgebrochen!"; read -rp "Enter drücken zum Schließ
 # Verzeichnisse
 # --------------------------------------------------
 
-BASE="/Nas/git/piext"
+#BASE="/Nas/git/piext"
+BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PKG="$BASE/piext_pkg"
 OUTDIR="$BASE/bin"
 WINSETUP="PiExtRestorer_Setup.exe"

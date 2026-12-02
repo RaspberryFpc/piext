@@ -5,8 +5,8 @@ unit Unit1;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs,StdCtrls, ComCtrls, ExtCtrls, Spin, ActnList, rawimage,
-  imageutils, process, inifiles, Language, unit2, updater,BaseUnix,rkutils;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs,StdCtrls, ComCtrls, ExtCtrls, Spin, ActnList,imageutils, rawimage,
+  process, inifiles, Language, unit2, updater,BaseUnix,rkutils,UdiskieControl;
 
 type
   { TForm1 }
@@ -77,7 +77,7 @@ var
   Form1: TForm1;
 
 const
-  version = 'v2.1.0';  // verzeichnisrechte
+  version = 'v2.1.1';  // verzeichnisrechte
   f_caption = 'PiExt';
   prefixbaseimage = 'base_image_';
   prefixdiffimage = 'diff-image_';
@@ -675,6 +675,8 @@ begin
   Form2.Show;
 end;
 
+
+
 procedure TForm1.ButtonCancelClick(Sender: TObject);
 begin
   cancelrequested := True;
@@ -751,6 +753,13 @@ begin
     Log(Self, _(TXT_DRIVE_NOT_SELECTED));
     Exit;
   end;
+
+
+
+  stopudiskie;
+
+
+
 
   S := _(TXT_SECURITY_QUERY) + LineEnding + LineEnding + _(TXT_WARNING) + LineEnding + LineEnding + _(TXT_TARGET_DRIVE_INFO) + LineEnding + '  ' + TargetDevice +
     LineEnding + LineEnding + _(TXT_DATA_WRITTEN_TO_DRIVE) + LineEnding + LineEnding;
@@ -834,6 +843,12 @@ end;
 Button4.Caption := '';
 ButtonStart.Enabled := True;
 
+
+
+Startudiskie;
+
+
+
 if FCliMode then
 begin
 if Success then
@@ -883,23 +898,7 @@ begin
     Exit;
   end;
 
-  { Determine first and second partition }
-  //if Pos('mmcblk', ExtractFileName(Disk)) = 1 then
-  //begin
-  //  BootDevice := Disk + 'p1';
-  //  SystemDevice := Disk + 'p2';
-  //end
-  //else if Pos('nvme', ExtractFileName(Disk)) = 1 then
-  //begin
-  //  BootDevice := Disk + 'p1';
-  //  SystemDevice := Disk + 'p2';
-  //end
-  //else
-  //begin
-  //  BootDevice := Disk + '1';
-  //  SystemDevice := Disk + '2';
-  //end;
-  //
+
 
    bootdevice:=partitionname(disk,1);
    systemdevice:=partitionname(disk,2);
@@ -1293,7 +1292,7 @@ begin
   begin
 //    ButtonStart.Caption := _(TXT_RESTORE_IMAGE);
 
- updatelang;
+    updatelang;
     SaveIni;
     EditImage.Text := restorefilename;
     ComboBox1.Text := restoredevice;
@@ -1350,6 +1349,8 @@ begin
 end;
 
 procedure TForm1.ProcessCommandLine;
+var
+  compressionlevel:integer;
 begin
   FCliCreate := False;
   FCliRestore := False;
@@ -1358,6 +1359,7 @@ begin
   FCliCreateDestination := True;
   FCliDestinationSpecified := True;
 
+
   if FPGetUID <> 0 then
   begin
     WriteLn('Error: PiExt must be started with sudo.');
@@ -1365,22 +1367,36 @@ begin
     Exit;
   end;
 
-  if ParamCount <> 2 then
+
+  if ParamCount < 2 then
+begin
+  WriteLn('Usage: sudo piext <drive> <destination-folder> [compression level 1..19, default 3]');
+  WriteLn('Example: sudo piext /dev/sda /backup/piext 5');
+  Halt(1);
+end;
+
+
+
+if ParamCount >= 3 then
+begin
+  if TryStrToInt(ParamStr(3), compressionlevel) and (compressionlevel > 0) and (compressionlevel < 20) then
+  spinedit1.Value := compressionlevel
+  else
   begin
-    WriteLn('Usage: sudo piext <drive> <destination-folder>');
-    WriteLn('Example: sudo piext /dev/sda /backup/piext');
-    Exit;
-  end;
+    WriteLn('Error: Compression level must be an integer between 1 and 19.');
+    Halt(1);
+  end ;
+end else
+  spinedit1.Value := 3;  // Default
 
-  createdevice := ParamStr(1);
-  createfolder := ParamStr(2);
 
-  ComboBox1.Text := createdevice;
-  EditImage.Text := createfolder;
-  RadioCreate.Checked := True;
+RadioCreate.Checked := True;
 
-  FCliCreate := True;
-  FCliStart := True;
+ComboBox1.Text := ParamStr(1);
+EditImage.Text:= ParamStr(2);
+
+FCliCreate := True;
+FCliStart := True;
 
   Application.ShowMainForm := False;
   Hide;

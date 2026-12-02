@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented in this file.
 
+## [v2.1.1] – 2026-12-02
+* Added optional compression level parameter
+* Disabled automount during write operations to prevent password prompts
+
 ## [v2.1.0] – 2026-11-08
 * Added **PiExtRestorer** for restoring  PiExt images under Windows.
 * Minor improvements to PiExt.

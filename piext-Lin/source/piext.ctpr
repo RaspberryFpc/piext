@@ -11,7 +11,6 @@
       <XPManifest>
         <DpiAware Value="True"/>
       </XPManifest>
-      <Icon Value="0"/>
     </General>
     <BuildModes>
       <Item Name="Default" Default="True"/>
@@ -153,6 +152,15 @@
       </Unit>
       <Unit>
         <Filename Value="rkutils.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="udiskiecontrol.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UdiskieControl"/>
+      </Unit>
+      <Unit>
+        <Filename Value="qtfix.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
     </Units>

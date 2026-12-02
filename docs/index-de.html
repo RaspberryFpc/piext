@@ -372,15 +372,37 @@
     eine Wiederherstellung über die CLI ist nicht vorgesehen.
 </p>
 
-<p>Beispiel:</p>
-<pre><code>sudo piext /dev/sda /backup/piext</code></pre>
+<h3>Syntax</h3>
+<pre><code>sudo piext &lt;drive&gt; &lt;destination-folder&gt; [compression-level]</code></pre>
+
+<h3>Beispiele</h3>
+<pre><code>sudo piext /dev/sda /backup/piext
+
+sudo piext /dev/sda /backup/piext 5</code></pre>
 
 <p>
     Eine SD-Karte kann auf die gleiche Weise angegeben werden:
 </p>
 <pre><code>sudo piext /dev/mmcblk0 /backup/piext</code></pre>
 
+<ul>
+    <li>
+        <code>&lt;drive&gt;</code>: vollständiges physisches Quelllaufwerk,
+        z. B. <code>/dev/sda</code> oder <code>/dev/mmcblk0</code>.
+    </li>
+    <li>
+        <code>&lt;destination-folder&gt;</code>: Zielordner für die Image-Dateien.
+        Er wird automatisch angelegt, falls er noch nicht existiert.
+    </li>
+    <li>
+        <code>[compression-level]</code>: optionale ZSTD-Komprimierungsstufe
+        im Bereich von <code>1</code> bis <code>19</code>. Wird der Parameter
+        weggelassen, gilt der Standardwert <code>3</code>.
+    </li>
+</ul>
+
 <p>
+    Die Komprimierungsstufe beeinflusst ausschließlich die Image-Erstellung.
     Die Kommandozeile eignet sich insbesondere für Skripte und automatisierte
     Backups. Die grafische Oberfläche wird dabei nicht angezeigt.
 </p>

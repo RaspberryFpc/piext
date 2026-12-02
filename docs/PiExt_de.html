@@ -665,35 +665,46 @@ Beispiel: diff-image_2026-09-29_1.zst</code></pre>
      </p>
     </section>
 
-    <section class="section" id="cli">
+   <section class="section" id="cli">
+
      <h2>Kommandozeile</h2>
 
      <p>
-      Die Kommandozeile unterst&uuml;tzt ausschlie&szlig;lich die Image-Erstellung. PiExt muss mit Root-Rechten gestartet werden.
+      Die Kommandozeile unterstützt ausschließlich die Image-Erstellung. PiExt muss mit Root-Rechten gestartet werden.
      </p>
 
      <h3>Syntax</h3>
-     <pre><code>sudo piext &lt;drive&gt; &lt;destination-folder&gt;</code></pre>
 
-     <h3>Beispiel</h3>
-     <pre><code>sudo piext /dev/sda /media/pi/backup</code></pre>
+     <pre><code>sudo piext &lt;drive&gt; &lt;destination-folder&gt; [compression-level]</code></pre>
+
+     <h3>Beispiele</h3>
+
+     <pre><code>sudo piext /dev/sda /media/pi/backup
+
+sudo piext /dev/sda /media/pi/backup 5</code></pre>
 
      <ul>
       <li>
-       <code>&lt;drive&gt;</code>: vollst&auml;ndiges physisches Quelllaufwerk, z. B. <code>/dev/sda</code>.
+       <code>&lt;drive&gt;</code>: vollständiges physisches Quelllaufwerk, z. B. <code>/dev/sda</code>.
       </li>
+
       <li>
-       <code>&lt;destination-folder&gt;</code>: Ordner f&uuml;r die Image-Dateien. Er wird automatisch angelegt, falls er noch nicht existiert.
+       <code>&lt;destination-folder&gt;</code>: Ordner für die Image-Dateien. Er wird automatisch angelegt, falls er noch nicht existiert.
+      </li>
+
+      <li>
+       <code>[compression-level]</code>: optionale ZSTD-Komprimierungsstufe im Bereich von <code>1</code> bis <code>19</code>. Wird der Parameter weggelassen, gilt der Standardwert <code>3</code>.
       </li>
      </ul>
 
      <p>
-      Es m&uuml;ssen genau zwei Parameter angegeben werden. Eine Wiederherstellung &uuml;ber die Kommandozeile ist nicht m&ouml;glich. Auch die Komprimierungsstufe und gespeicherte GUI-Einstellungen k&ouml;nnen dort nicht festgelegt werden.
+      Die Komprimierungsstufe beeinflusst ausschließlich die Image-Erstellung. Eine Wiederherstellung über die Kommandozeile ist nicht möglich. Gespeicherte GUI-Einstellungen können ebenfalls nicht über die Kommandozeile festgelegt werden.
      </p>
 
      <p>
-      R&uuml;ckgabewerte: <code>0</code> = erfolgreich, <code>1</code> = Fehler.
+      Rückgabewerte: <code>0</code> = erfolgreich, <code>1</code> = Fehler.
      </p>
+
     </section>
 
     <section class="section" id="compatibility">

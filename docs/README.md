@@ -109,16 +109,21 @@ For restoring the root partition, boot the Raspberry Pi from another Linux syste
 PiExt can also be used without the graphical interface.
 
 ```bash
-sudo piext <drive> <destination-folder>
+sudo piext <drive> <destination-folder> [compression-level]
 ```
+
+The optional `compression-level` parameter specifies the ZSTD compression level.
+
+- Default: `3`
+- Valid range: `1–19`
 
 Example:
 
 ```bash
-sudo piext /dev/sda /backup/piext
+sudo piext /dev/sda /backup/piext 5
 ```
 
-Another example for an SD card:
+Another example for an SD card with default compression:
 
 ```bash
 sudo piext /dev/mmcblk0 /backup/piext
