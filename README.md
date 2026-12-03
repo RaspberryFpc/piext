@@ -286,31 +286,47 @@ PiExt also provides a command-line interface for image creation.
 **Syntax:**
 
 ```bash
-sudo piext <drive> <destination-folder>
+sudo piext <drive> <destination-folder> [compression-level]
 ```
 
-Example:
+**Parameters:**
+
+| Parameter | Description |
+|---|---|
+| `drive` | Source physical drive, e.g. `/dev/sda` |
+| `destination-folder` | Destination folder for the image files |
+| `compression-level` | Optional Zstandard compression level (1–19), default: `3` |
+
+**Example:**
 
 ```bash
 sudo piext /dev/sda /media/pi/backup
+```
+
+Using a custom compression level:
+
+```bash
+sudo piext /dev/sda /media/pi/backup 10
 ```
 
 **Requirements:**
 
 - Root privileges are required.
 - The source must be a complete physical drive, for example `/dev/sda`.
-- Exactly two parameters must be supplied.
 - The destination folder is created automatically if it does not exist.
+- The compression level, if specified, must be between `1` and `19`.
 
 **Operation:**
 
 The command-line interface supports image creation only.
 
+It automatically creates or updates the MBR and boot images and creates a Base Image or Differential Image as required.
+
+The compression level applies to Zstandard compression.
+
 Image restoration is not available through the command line. To restore images under Linux, use the PiExt graphical interface.
 
 Alternatively, images can be restored under Windows using PiExtRestorer.
-
-The CLI does not provide command-line options for restoration, compression level selection or saved GUI settings.
 
 **Exit Codes:**
 
@@ -437,7 +453,7 @@ sudo apt install ./piext.deb
 Run the Windows installer:
 
 ```text
-PiExtRestorer_setup.exe
+PiExtRestorer_Setup.exe
 ```
 
 Follow the installation instructions.
